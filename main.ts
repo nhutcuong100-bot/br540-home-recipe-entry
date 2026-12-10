@@ -14,6 +14,25 @@ if (ENTRY.length < 1 || ENTRY.length > 1000) {
 if (ENTRY.trim().length === 0) {
   throw new Error("entry is blank");
 }
+// Every public note from the kit must appear, so the recipe cannot drift
+// away from the scent it recreates.
+const NOTES = [
+  "saffron",
+  "jasmine",
+  "amberwood",
+  "ambergris",
+  "fir balsam",
+  "cedarwood",
+  "cane-sugar",
+  "ambroxan",
+  "oakmoss",
+];
+const lower = ENTRY.toLowerCase();
+for (const note of NOTES) {
+  if (!lower.includes(note)) {
+    throw new Error(`entry is missing public note: ${note}`);
+  }
+}
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
 console.log(`wrote /output/entry.txt (${ENTRY.length} chars)`);
